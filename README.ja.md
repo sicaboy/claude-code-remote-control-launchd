@@ -11,13 +11,6 @@
   <a href="https://github.com/sicaboy/claude-code-remote-control-launchd/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
-> [!IMPORTANT]
-> **アーカイブ済み（2026 年 12 月）：Claude デスクトップアプリがこの機能を標準でサポートしました。** デスクトップアプリでフォルダを追加し、その Remote Control の設定を接続可能な状態（「Continue and start new sessions」）にしてください。アプリが開いている間、フォルダがスマートフォンと claude.ai/code に提供され、そのために Mac のスリープも防がれます。LaunchAgent は不要です。[Remote Control のドキュメント](https://code.claude.com/docs/en/remote-control)を参照してください。
->
-> 同じフォルダで両方を使わないでください。1 台のデバイスで 1 つのフォルダを提供できるのは 1 つだけなので、ログイン後に先に起動した方が有効になり、もう一方は `This folder is already served by the Claude app on this device` で失敗します。切り替えるには `./install.sh uninstall` を実行してください。その後、このサーバーが提供していたセッション（通常の CLI の会話記録）をデスクトップアプリに取り込めます。
->
-> このリポジトリは読み取り専用で、今後はメンテナンスされません。
-
 # Claude Code Remote Control for macOS
 
 [Claude Code](https://code.claude.com) の **Remote Control**（`claude remote-control`）を、macOS の常駐バックグラウンドサービス（launchd LaunchAgent）として動かします。お使いの Mac が Claude アプリの Code タブ（および claude.ai/code）に**デバイスカード**として表示され、ターミナルを開いたままにしなくても、スマートフォンからいつでも独立した新しいセッションを開始できます。

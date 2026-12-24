@@ -11,13 +11,6 @@
   <a href="https://github.com/sicaboy/claude-code-remote-control-launchd/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
-> [!IMPORTANT]
-> **已归档（2026 年 12 月）：Claude 桌面 App 已原生支持这个功能。** 在桌面 App 里添加文件夹，把它的 Remote Control 选项设为保持可连接（「Continue and start new sessions」）。之后只要 App 开着，它就会把这个文件夹提供给手机和 claude.ai/code，并为此保持 Mac 不休眠，不再需要 LaunchAgent。见 [Remote Control 文档](https://code.claude.com/docs/en/remote-control)。
->
-> 不要对同一个文件夹同时使用两者。一台设备上一个文件夹只能被提供一次，登录后谁先启动谁生效，另一方会报错 `This folder is already served by the Claude app on this device`。要切换，运行 `./install.sh uninstall`，桌面 App 随后可以导入本服务之前提供的会话（它们就是普通的 CLI 会话记录）。
->
-> 本仓库已只读，不再维护。
-
 # Claude Code Remote Control for macOS
 
 把 [Claude Code](https://code.claude.com) 的 **Remote Control**（`claude remote-control`）做成常驻的 macOS 后台服务（launchd LaunchAgent）。这台 Mac 会作为**设备卡片**出现在 Claude app 的 Code 页（以及 claude.ai/code），你可以随时在手机上新建独立会话，不需要一直开着终端。

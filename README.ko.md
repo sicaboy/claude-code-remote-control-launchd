@@ -11,13 +11,6 @@
   <a href="https://github.com/sicaboy/claude-code-remote-control-launchd/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
-> [!IMPORTANT]
-> **보관됨(2026년 12월): 이제 Claude 데스크톱 앱이 이 기능을 기본으로 지원합니다.** 데스크톱 앱에서 폴더를 추가하고 해당 폴더의 Remote Control 옵션을 연결 가능 상태(「Continue and start new sessions」)로 설정하세요. 앱이 열려 있는 동안 폴더가 휴대폰과 claude.ai/code에 제공되고, 이를 위해 Mac이 잠자기에 들지 않습니다. LaunchAgent는 필요 없습니다. [Remote Control 문서](https://code.claude.com/docs/en/remote-control)를 참고하세요.
->
-> 같은 폴더에 둘을 함께 쓰지 마세요. 한 기기에서 한 폴더는 한 곳에서만 제공할 수 있어서, 로그인 후 먼저 시작한 쪽이 이기고 다른 쪽은 `This folder is already served by the Claude app on this device` 오류로 실패합니다. 전환하려면 `./install.sh uninstall`을 실행하세요. 그 뒤 데스크톱 앱에서 이 서버가 제공하던 세션(일반 CLI 대화 기록)을 가져올 수 있습니다.
->
-> 이 저장소는 읽기 전용이며 더 이상 유지 관리되지 않습니다.
-
 # Claude Code Remote Control for macOS
 
 [Claude Code](https://code.claude.com)의 **Remote Control**(`claude remote-control`)을 항상 켜져 있는 macOS 백그라운드 서비스(launchd LaunchAgent)로 실행합니다. 내 Mac이 Claude 앱의 Code 탭(및 claude.ai/code)에 **디바이스 카드**로 나타나므로, 터미널을 열어 두지 않아도 휴대폰에서 언제든 독립된 새 세션을 시작할 수 있습니다.
