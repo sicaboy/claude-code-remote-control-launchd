@@ -11,6 +11,13 @@
   <a href="https://github.com/sicaboy/claude-code-remote-control-launchd/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
+> [!IMPORTANT]
+> **Archivado (diciembre de 2026): la aplicación de escritorio de Claude ya lo hace de forma nativa.** En la aplicación de escritorio, añade tu carpeta y configura su opción de Remote Control para que siga accesible («Continue and start new sessions»). Mientras la aplicación esté abierta, servirá la carpeta a tu teléfono y a claude.ai/code y mantendrá el Mac despierto para ello, sin necesidad de un LaunchAgent. Consulta la [documentación de Remote Control](https://code.claude.com/docs/en/remote-control).
+>
+> No uses ambos para la misma carpeta. Una carpeta solo puede servirse una vez por dispositivo: tras iniciar sesión gana el que arranca primero y el otro falla con `This folder is already served by the Claude app on this device`. Para cambiar, ejecuta `./install.sh uninstall`; después la aplicación de escritorio puede importar las sesiones que servía este servidor (son transcripciones normales de la CLI).
+>
+> Este repositorio es de solo lectura y ya no se mantiene.
+
 # Claude Code Remote Control for macOS
 
 Ejecuta **Remote Control** de [Claude Code](https://code.claude.com) (`claude remote-control`) como un servicio de macOS siempre activo en segundo plano (LaunchAgent de launchd). Tu Mac aparece como una **tarjeta de dispositivo** en la pestaña Code de la app de Claude (y en claude.ai/code), así que puedes iniciar sesiones nuevas e independientes desde el móvil en cualquier momento, sin dejar una terminal abierta.
