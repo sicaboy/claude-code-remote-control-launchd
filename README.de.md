@@ -77,6 +77,22 @@ Zuerst entfernt es geerbte Variablen `CLAUDE*`, `ANTHROPIC_API_KEY` und `ANTHROP
 
 Alles liegt in `~/.local/share/claude-code-remote-control/`. In den Systemeinstellungen unter Allgemein > Anmeldeobjekte & Erweiterungen erscheint der Eintrag als `claude-code-remote-control.sh` (nicht als schlichtes `bash`).
 
+## Vergleich mit dem eingebauten Remote Control der Desktop-App
+
+Auch die Claude-Desktop-App kann einen Ordner per Remote Control bereitstellen. Beide erledigen dieselbe Aufgabe auf unterschiedliche Weise:
+
+| | Dieses Projekt (launchd + `claude remote-control`) | Eingebautes Remote Control der Desktop-App |
+| --- | --- | --- |
+| Läuft wann | Ab der Anmeldung im Hintergrund; kein Fenster muss offen sein | Nur solange die App geöffnet ist; pausiert, während die App neu startet oder sich aktualisiert |
+| Anmeldung | Die der Claude-Code-CLI (`claude auth login`) | Die der Desktop-App |
+| Start bei der Anmeldung | Ja (LaunchAgent) | Nur wenn die App beim Anmelden geöffnet wird |
+| Maximale Sitzungen | Frei wählbar (`--capacity`) | Von der App festgelegt (32 zum Zeitpunkt des Schreibens) |
+| Wo Sitzungen erscheinen | Auf dem Telefon und auf claude.ai/code unter der Gerätekarte dieses Macs | Ebenso, dazu in der Seitenleiste der App, sodass du am Mac weitermachen kannst |
+| Pflege | Dieses Skript: wartet aufs Netz, erkennt einen hängenden Start, wartet vor Neustarts, führt Logs | Von Anthropic gepflegt |
+| Ressourcen | Ein CLI-Prozess | Die ganze Desktop-App |
+
+Pro Ordner nur eins von beiden. Ein Ordner kann pro Gerät nur einmal bereitgestellt werden: Nach der Anmeldung gewinnt, wer zuerst startet, und der andere beendet sich mit `This folder is already served by the Claude app on this device`. Um dieses Projekt zu nutzen, schalte Remote Control für diesen Ordner in der Desktop-App aus.
+
 ## Grenzen und Hinweise
 
 - **Ruhezustand.** Ein schlafender Mac ist nicht erreichbar. Nutzen Sie `--keep-awake` (führt `caffeinate -s` nur aus, solange der Server läuft, und hilft nur am Netzteil) oder steuern Sie es selbst in den Energieeinstellungen. Dieses Werkzeug ändert nie die Energieeinstellungen des Systems. Das Verhalten bei geschlossenem Deckel ist nicht überprüft.

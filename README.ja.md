@@ -77,6 +77,22 @@ curl -fsSL https://raw.githubusercontent.com/sicaboy/claude-code-remote-control-
 
 すべて `~/.local/share/claude-code-remote-control/` にあります。システム設定 > 一般 > ログイン項目と拡張機能では、`bash` ではなく `claude-code-remote-control.sh` として表示されます。
 
+## デスクトップアプリ内蔵の Remote Control との比較
+
+Claude デスクトップアプリでもフォルダを Remote Control に提供できます。目的は同じで、やり方が違います。
+
+| | このプロジェクト（launchd + `claude remote-control`） | デスクトップアプリ内蔵の Remote Control |
+| --- | --- | --- |
+| 動作するとき | ログイン後にバックグラウンドで動作し、ウィンドウを開いておく必要はない | デスクトップアプリが開いている間だけ。アプリの再起動中やアップデート中は止まる |
+| サインイン | Claude Code CLI のサインイン（`claude auth login`） | デスクトップアプリのサインイン |
+| ログイン時の起動 | あり（LaunchAgent） | アプリをログイン時に開く設定にしている場合のみ |
+| 最大セッション数 | 自分で決める（`--capacity`） | アプリが決める（執筆時点で 32） |
+| セッションの表示先 | スマートフォンと claude.ai/code のこの Mac のデバイスカード | 同じ場所に加えてデスクトップアプリのサイドバーにも表示され、Mac で続きができる |
+| 保守 | このスクリプト：ネットワーク待ち、起動の停止を検出、バックオフ、ログ保存 | Anthropic が保守 |
+| リソース | CLI プロセス 1 つ | デスクトップアプリ全体 |
+
+フォルダごとにどちらか一方を選んでください。1 台のデバイスで 1 つのフォルダを提供できるのは 1 つだけで、ログイン後に先に起動した方が有効になり、もう一方は `This folder is already served by the Claude app on this device` で終了します。このプロジェクトを使う場合は、デスクトップアプリでそのフォルダの Remote Control をオフにしてください。
+
 ## 制限と注意点
 
 - **スリープ。**スリープ中の Mac には接続できません。`--keep-awake`（サーバー稼働中のみ `caffeinate -s` を実行。電源接続時のみ有効）を使うか、省エネルギー設定で自分で管理してください。このツールはシステムの電源設定を変更しません。蓋を閉じた状態での動作は未検証です。

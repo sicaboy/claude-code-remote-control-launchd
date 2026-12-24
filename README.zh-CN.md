@@ -77,6 +77,22 @@ curl -fsSL https://raw.githubusercontent.com/sicaboy/claude-code-remote-control-
 
 所有文件都在 `~/.local/share/claude-code-remote-control/`。在「系统设置 > 通用 > 登录项与扩展」里，它显示为 `claude-code-remote-control.sh`，而不是一个叫 `bash` 的条目。
 
+## 与桌面 App 自带的 Remote Control 对比
+
+Claude 桌面 App 也能为某个文件夹提供 Remote Control。两者做的是同一件事，方式不同：
+
+| | 本项目（launchd + `claude remote-control`） | 桌面 App 自带的 Remote Control |
+| --- | --- | --- |
+| 何时运行 | 登录后在后台运行，不需要打开任何窗口 | 只在桌面 App 开着时运行；App 重启或更新期间会中断 |
+| 登录凭据 | Claude Code CLI 的登录（`claude auth login`） | 桌面 App 的登录 |
+| 开机自启 | 有（LaunchAgent） | 只有把 App 设为登录时打开才会 |
+| 会话上限 | 自己设（`--capacity`） | 由 App 决定（撰写时为 32） |
+| 会话显示在哪里 | 手机和 claude.ai/code 上这台 Mac 的设备卡片下 | 同上，另外也出现在桌面 App 侧边栏，可以在 Mac 上接着用 |
+| 维护 | 本脚本：等待网络、检测卡住的启动、退避重试、保留日志 | Anthropic 官方维护 |
+| 资源占用 | 一个 CLI 进程 | 整个桌面 App |
+
+同一个文件夹只能二选一。一台设备上一个文件夹只能被提供一次：登录后谁先启动谁生效，另一方会以 `This folder is already served by the Claude app on this device` 退出。要使用本项目，请在桌面 App 里关掉该文件夹的 Remote Control。
+
 ## 限制与说明
 
 - **睡眠。**Mac 休眠时无法连接。可用 `--keep-awake`（仅在服务运行期间执行 `caffeinate -s`，只在接电源时有效），或自己在节能设置里处理。本工具不会修改系统电源设置。合盖时的行为未验证。

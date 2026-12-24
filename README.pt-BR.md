@@ -77,6 +77,22 @@ Antes de tudo, ele limpa as variáveis herdadas `CLAUDE*`, `ANTHROPIC_API_KEY` e
 
 Tudo fica em `~/.local/share/claude-code-remote-control/`. Em Ajustes do Sistema > Geral > Itens de Login e Extensões, o item aparece como `claude-code-remote-control.sh` (e não como um simples `bash`).
 
+## Comparação com o Remote Control embutido no aplicativo de desktop
+
+O aplicativo de desktop do Claude também pode servir uma pasta pelo Remote Control. Os dois fazem a mesma coisa de jeitos diferentes:
+
+| | Este projeto (launchd + `claude remote-control`) | Remote Control embutido no aplicativo de desktop |
+| --- | --- | --- |
+| Quando roda | Em segundo plano desde o login; nenhuma janela precisa ficar aberta | Só enquanto o aplicativo está aberto; para enquanto ele reinicia ou atualiza |
+| Login | O da CLI do Claude Code (`claude auth login`) | O do aplicativo de desktop |
+| Inicia no login | Sim (LaunchAgent) | Só se o aplicativo estiver configurado para abrir no login |
+| Máximo de sessões | Você escolhe (`--capacity`) | Definido pelo aplicativo (32 quando isto foi escrito) |
+| Onde as sessões aparecem | No celular e em claude.ai/code, no cartão deste Mac | O mesmo, e também na barra lateral do aplicativo, para continuar no Mac |
+| Manutenção | Este script: espera a rede, detecta uma partida travada, espera antes de tentar de novo, guarda logs | Mantido pela Anthropic |
+| Recursos | Um processo da CLI | O aplicativo de desktop inteiro |
+
+Escolha um por pasta. Uma pasta só pode ser servida uma vez por dispositivo: depois do login, quem iniciar primeiro vence e o outro sai com `This folder is already served by the Claude app on this device`. Para usar este projeto, desligue o Remote Control dessa pasta no aplicativo de desktop.
+
 ## Limites e observações
 
 - **Repouso.** Um Mac em repouso não é acessível. Use `--keep-awake` (executa `caffeinate -s` só enquanto o servidor roda e só ajuda com o carregador conectado) ou gerencie você mesmo nas configurações de energia. Esta ferramenta nunca altera as configurações de energia do sistema. O comportamento com a tampa fechada não foi verificado.

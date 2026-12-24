@@ -77,6 +77,22 @@ It scrubs inherited `CLAUDE*`, `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` va
 
 Everything lives in `~/.local/share/claude-code-remote-control/`. In System Settings > General > Login Items & Extensions the item appears as `claude-code-remote-control.sh` (not a bare `bash`).
 
+## Compared with the desktop app's built-in Remote Control
+
+The Claude desktop app can also serve a folder for Remote Control. The two do the same job in different ways:
+
+| | This project (launchd + `claude remote-control`) | Desktop app's built-in Remote Control |
+| --- | --- | --- |
+| Runs when | In the background from login; no window needs to be open | Only while the desktop app is open; serving pauses while the app restarts or updates |
+| Sign-in | The Claude Code CLI sign-in (`claude auth login`) | The desktop app's sign-in |
+| Starts at login | Yes (LaunchAgent) | Only if the app is set to open at login |
+| Max sessions | You choose (`--capacity`) | Fixed by the app (32 at the time of writing) |
+| Where sessions show up | Phone and claude.ai/code, under this Mac's device card | The same, plus the desktop app's sidebar, so you can carry on at the Mac |
+| Upkeep | This script: waits for the network, detects a stuck start, backs off, keeps logs | Maintained by Anthropic |
+| Footprint | One CLI process | The whole desktop app |
+
+Pick one per folder. A folder can be served only once per device: whichever starts first after login wins, and the other exits with `This folder is already served by the Claude app on this device`. To use this project, turn Remote Control off for that folder in the desktop app.
+
 ## Limits and notes
 
 - **Sleep.** A sleeping Mac is not reachable. Use `--keep-awake` (it runs `caffeinate -s` only while the server runs, and only helps on AC power), or manage it yourself in Energy settings. This tool never changes system power settings. Lid-closed behaviour is not verified.
