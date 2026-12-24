@@ -11,6 +11,13 @@
   <a href="https://github.com/sicaboy/claude-code-remote-control-launchd/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
+> [!IMPORTANT]
+> **В архиве (декабрь 2026): настольное приложение Claude теперь умеет это само.** В настольном приложении добавьте папку и включите для неё Remote Control так, чтобы она оставалась доступной («Continue and start new sessions»). Пока приложение открыто, оно предоставляет папку телефону и claude.ai/code и не даёт Mac уснуть, LaunchAgent не нужен. См. [документацию Remote Control](https://code.claude.com/docs/en/remote-control).
+>
+> Не используйте оба способа для одной папки. Папку можно предоставлять на устройстве только один раз: после входа побеждает тот, кто запустился первым, а второй завершается ошибкой `This folder is already served by the Claude app on this device`. Чтобы перейти, выполните `./install.sh uninstall`; после этого настольное приложение сможет импортировать сеансы, которые обслуживал этот сервер (это обычные журналы CLI).
+>
+> Этот репозиторий доступен только для чтения и больше не поддерживается.
+
 # Claude Code Remote Control for macOS
 
 Запускает **Remote Control** из [Claude Code](https://code.claude.com) (`claude remote-control`) как постоянно работающую фоновую службу macOS (launchd LaunchAgent). Ваш Mac появляется как **карточка устройства** на вкладке Code в приложении Claude (и на claude.ai/code), так что вы можете в любой момент запускать с телефона новые независимые сеансы, не держа открытым терминал.
