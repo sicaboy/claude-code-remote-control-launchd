@@ -77,6 +77,22 @@ curl -fsSL https://raw.githubusercontent.com/sicaboy/claude-code-remote-control-
 
 모든 파일은 `~/.local/share/claude-code-remote-control/`에 있습니다. 시스템 설정 > 일반 > 로그인 항목 및 확장 프로그램에서 `bash`가 아닌 `claude-code-remote-control.sh`로 표시됩니다.
 
+## 데스크톱 앱 내장 Remote Control과 비교
+
+Claude 데스크톱 앱도 폴더를 Remote Control로 제공할 수 있습니다. 하는 일은 같고 방식이 다릅니다.
+
+| | 이 프로젝트 (launchd + `claude remote-control`) | 데스크톱 앱 내장 Remote Control |
+| --- | --- | --- |
+| 실행 시점 | 로그인 후 백그라운드에서 실행, 창을 열어 둘 필요 없음 | 데스크톱 앱이 열려 있을 때만. 앱이 재시작되거나 업데이트되는 동안 중단됨 |
+| 로그인 | Claude Code CLI 로그인 (`claude auth login`) | 데스크톱 앱 로그인 |
+| 로그인 시 시작 | 예 (LaunchAgent) | 앱을 로그인 시 열도록 설정한 경우에만 |
+| 최대 세션 수 | 직접 지정 (`--capacity`) | 앱이 정함 (작성 시점 32) |
+| 세션이 보이는 곳 | 휴대폰과 claude.ai/code의 이 Mac 기기 카드 | 같은 곳에 더해 데스크톱 앱 사이드바에도 보여 Mac에서 이어서 작업 가능 |
+| 유지 관리 | 이 스크립트: 네트워크 대기, 멈춘 시작 감지, 백오프, 로그 보관 | Anthropic이 관리 |
+| 리소스 | CLI 프로세스 하나 | 데스크톱 앱 전체 |
+
+폴더마다 하나만 고르세요. 한 기기에서 한 폴더는 한 곳에서만 제공할 수 있어서, 로그인 후 먼저 시작한 쪽이 이기고 다른 쪽은 `This folder is already served by the Claude app on this device` 로 종료됩니다. 이 프로젝트를 쓰려면 데스크톱 앱에서 해당 폴더의 Remote Control을 끄세요.
+
 ## 제한 사항 및 참고
 
 - **잠자기.** 잠자기 중인 Mac에는 연결할 수 없습니다. `--keep-awake`(서버가 실행되는 동안만 `caffeinate -s` 실행, 전원 어댑터 연결 시에만 유효)를 사용하거나, 에너지 설정에서 직접 관리하세요. 이 도구는 시스템 전원 설정을 바꾸지 않습니다. 덮개를 닫았을 때의 동작은 검증하지 않았습니다.

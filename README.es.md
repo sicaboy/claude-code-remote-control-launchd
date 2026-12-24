@@ -77,6 +77,22 @@ Antes de nada elimina las variables heredadas `CLAUDE*`, `ANTHROPIC_API_KEY` y `
 
 Todo vive en `~/.local/share/claude-code-remote-control/`. En Ajustes del Sistema > General > Ítems de inicio y extensiones aparece como `claude-code-remote-control.sh` (no como un simple `bash`).
 
+## Comparación con el Remote Control integrado de la aplicación de escritorio
+
+La aplicación de escritorio de Claude también puede servir una carpeta por Remote Control. Ambos hacen lo mismo de forma distinta:
+
+| | Este proyecto (launchd + `claude remote-control`) | Remote Control integrado en la aplicación de escritorio |
+| --- | --- | --- |
+| Cuándo funciona | En segundo plano desde el inicio de sesión; no hace falta tener ninguna ventana abierta | Solo mientras la aplicación está abierta; se interrumpe mientras se reinicia o se actualiza |
+| Inicio de sesión | El de la CLI de Claude Code (`claude auth login`) | El de la aplicación de escritorio |
+| Arranque al iniciar sesión | Sí (LaunchAgent) | Solo si la aplicación está configurada para abrirse al iniciar sesión |
+| Máximo de sesiones | Lo eliges tú (`--capacity`) | Lo fija la aplicación (32 al escribir esto) |
+| Dónde aparecen las sesiones | En el teléfono y en claude.ai/code, bajo la tarjeta de este Mac | Lo mismo, y además en la barra lateral de la aplicación, para seguir en el Mac |
+| Mantenimiento | Este script: espera a la red, detecta un arranque atascado, reintenta con espera, guarda registros | Lo mantiene Anthropic |
+| Recursos | Un proceso de la CLI | Toda la aplicación de escritorio |
+
+Elige uno por carpeta. Una carpeta solo puede servirse una vez por dispositivo: tras iniciar sesión gana el que arranca primero y el otro termina con `This folder is already served by the Claude app on this device`. Para usar este proyecto, desactiva Remote Control para esa carpeta en la aplicación de escritorio.
+
 ## Límites y notas
 
 - **Reposo.** Un Mac en reposo no es accesible. Usa `--keep-awake` (ejecuta `caffeinate -s` solo mientras el servidor funciona y solo sirve con el cargador conectado) o gestiónalo tú en los ajustes de energía. Esta herramienta nunca cambia los ajustes de energía del sistema. El comportamiento con la tapa cerrada no está verificado.

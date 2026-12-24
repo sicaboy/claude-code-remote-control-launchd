@@ -77,6 +77,22 @@ Il commence par supprimer les variables héritées `CLAUDE*`, `ANTHROPIC_API_KEY
 
 Tout se trouve dans `~/.local/share/claude-code-remote-control/`. Dans Réglages Système > Général > Éléments de connexion et extensions, l'élément apparaît sous le nom `claude-code-remote-control.sh` (et non un simple `bash`).
 
+## Comparaison avec le Remote Control intégré à l'application de bureau
+
+L'application de bureau Claude peut aussi servir un dossier par Remote Control. Les deux font la même chose de façons différentes :
+
+| | Ce projet (launchd + `claude remote-control`) | Remote Control intégré à l'application de bureau |
+| --- | --- | --- |
+| Quand il tourne | En arrière-plan dès la connexion ; aucune fenêtre à garder ouverte | Seulement quand l'application est ouverte ; s'interrompt pendant un redémarrage ou une mise à jour |
+| Connexion | Celle de la CLI Claude Code (`claude auth login`) | Celle de l'application de bureau |
+| Démarrage à la connexion | Oui (LaunchAgent) | Seulement si l'application est réglée pour s'ouvrir à la connexion |
+| Sessions maximum | À votre choix (`--capacity`) | Fixé par l'application (32 au moment de l'écriture) |
+| Où apparaissent les sessions | Sur le téléphone et claude.ai/code, sous la carte de ce Mac | Pareil, plus la barre latérale de l'application, pour continuer sur le Mac |
+| Entretien | Ce script : attend le réseau, détecte un démarrage bloqué, temporise, garde des journaux | Maintenu par Anthropic |
+| Ressources | Un processus CLI | Toute l'application de bureau |
+
+Choisissez l'un ou l'autre par dossier. Un dossier ne peut être servi qu'une fois par appareil : après la connexion, le premier qui démarre l'emporte et l'autre s'arrête avec `This folder is already served by the Claude app on this device`. Pour utiliser ce projet, désactivez Remote Control pour ce dossier dans l'application de bureau.
+
 ## Limites et remarques
 
 - **Veille.** Un Mac en veille est injoignable. Utilisez `--keep-awake` (il exécute `caffeinate -s` uniquement tant que le serveur tourne, et n'aide que sur secteur) ou gérez-le vous-même dans les réglages d'énergie. Cet outil ne modifie jamais les réglages d'énergie du système. Le comportement écran fermé n'est pas vérifié.
