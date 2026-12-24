@@ -1,7 +1,5 @@
 # Claude Code Remote Control for macOS (claude-code-remote-control-launchd)
 
-> ARCHIVED (December 2026): the Claude desktop app now serves folders for Remote Control natively (add the folder in the desktop app and set its Remote Control option to "Continue and start new sessions"). Use that instead; this repository is read-only and no longer maintained. Do not run both for the same folder: only one can serve it per device, and the other fails with "This folder is already served by the Claude app on this device".
-
 > A macOS launchd LaunchAgent that keeps Claude Code Remote Control (`claude remote-control`) running in the background, so your Mac stays available as a device card in the Claude app (Code tab) and on claude.ai/code. One-command install and uninstall. MIT licensed. Unofficial community project, not affiliated with Anthropic.
 
 Install: `curl -fsSL https://raw.githubusercontent.com/sicaboy/claude-code-remote-control-launchd/main/install.sh | bash -s -- --workdir ~/projects --name "My Mac"`
